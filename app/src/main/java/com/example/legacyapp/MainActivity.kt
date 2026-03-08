@@ -1,21 +1,36 @@
 package com.example.legacyapp
 
-import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.view.View
-import android.widget.TextView
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import kotlinx.coroutines.Runnable
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.legacyapp.data.local.QuoteDatabase
+import com.example.legacyapp.data.remote.QuoteService
+import com.example.legacyapp.data.remote.RetrofitHelper
+import com.example.legacyapp.data.repository.QuoteRepositoryImpl
+import com.example.legacyapp.domain.repository.QuoteRepository
+import com.example.legacyapp.presentationn.viewmodels.MainViewModel
+import com.example.legacyapp.presentationn.viewmodels.MainViewModelFactory
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
+    val repository = (application as QuoteApplication).repository
+
+    private val viewModel: MainViewModel by lazy {
+        ViewModelProvider(
+            this,
+            MainViewModelFactory(repository)
+        )[MainViewModel::class.java]
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -26,28 +41,12 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val recyclerView = findViewById<RecyclerView>(R.id.programmingList)
-        val adapter = ProgrammingAdapter()
-
-        val p1 = ProgrammingItem(1, "J","Java")
-        val p2 = ProgrammingItem(2, "A","Android")
-        val p3 = ProgrammingItem(3, "K","Kotlin")
-
-        adapter.submitList(listOf(p1,p2,p3))
-
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.setHasFixedSize(true)
-        recyclerView.adapter = adapter
-
-        Handler(Looper.getMainLooper()).postDelayed(
-            Runnable {
-                val p4 = ProgrammingItem(3, "K","Kotlin")
-                val p5 = ProgrammingItem(5, "P","Python")
-                val p6 = ProgrammingItem(6, "N","Node")
-
-                adapter.submitList(listOf(p4,p5,p6))
-
-            }, 4000
-        )
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED){
+                viewModel.quotes.collect {
+                    Log.d("TAG", "REST API: $it")
+                }
+            }
+        }
     }
 }
