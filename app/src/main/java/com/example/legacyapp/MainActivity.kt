@@ -1,20 +1,17 @@
 package com.example.legacyapp
 
-import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
+import com.google.gson.Gson
 
 class MainActivity : AppCompatActivity() {
     lateinit var mainViewModel: MainViewModel
-
-    private val quoteText: TextView get() = findViewById(R.id.quoteText)
-    private val quoteAuthor: TextView get() = findViewById(R.id.quoteAuthor)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,30 +24,15 @@ class MainActivity : AppCompatActivity() {
         }
 
         mainViewModel =
-            ViewModelProvider(this, MainViewModelFactory(application))[MainViewModel::class]
+            ViewModelProvider(this, MainViewModelFactory(application))[MainViewModel::class.java]
 
-        setQuote(mainViewModel.getQuote())
-
+        mainViewModel.getContacts().observe(this) {
+//            Log.d("GetContacts Gson", Gson().toJson(it))
+            Log.d("GetContacts", it.toString())
+        }
     }
 
-    fun setQuote(quote: Quote) {
-        quoteText.text = quote.text
-        quoteAuthor.text = quote.author
-    }
-
-    fun onPreviousClick(view: View) {
-        setQuote(mainViewModel.prevQuote())
-    }
-
-    fun onNextClick(view: View) {
-        setQuote(mainViewModel.nextQuote())
-    }
-
-    fun onShare(view: View) {
-        val intent = Intent(Intent.ACTION_SEND)
-        intent.type = "text/plain"
-        intent.putExtra(Intent.EXTRA_TEXT, mainViewModel.getQuote().text)
-
-        startActivity(intent)
+    fun onInsertClick(view: View) {
+        mainViewModel.insertContact()
     }
 }

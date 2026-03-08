@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">LegacyApp</string>
-    <string name="quotify">QUOTIFY</string>
+    <string name="roomdb">Room.db Demo</string>
     <string name="fate_is_in_your_hands_and_no_oneelses">Fate is in your hands and no one elses</string>
     <string name="by_john_doe">By John Doe</string>
     <string name="previous">Previous</string>
