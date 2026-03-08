@@ -8,9 +8,12 @@ import androidx.room.Room
 import kotlinx.coroutines.launch
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
+    private val contactDAO: ContactDAO by lazy {
+        ContactDatabase.getDatabase(getApplication()).contactDao()
+    }
 
     fun insertContact() = viewModelScope.launch{
-        ContactDatabase.getDatabase(getApplication()).contactDao().insertContact(
+        contactDAO.insertContact(
             Contact(
                 0,
                 "John Doe",
@@ -20,6 +23,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun getContacts(): LiveData<List<Contact>> {
-        return ContactDatabase.getDatabase(getApplication()).contactDao().getContact()
+        return contactDAO.getContact()
     }
 }
