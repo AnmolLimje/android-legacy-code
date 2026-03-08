@@ -3,6 +3,7 @@ package com.example.legacyapp
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.EditText
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -33,6 +34,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun onInsertClick(view: View) {
-        mainViewModel.insertContact()
+        mainViewModel.insertContact(
+            findViewById<EditText>(R.id.editName).text.toString(),
+            findViewById<EditText>(R.id.editPhoneNumber).text.toString(),
+        )
     }
 }

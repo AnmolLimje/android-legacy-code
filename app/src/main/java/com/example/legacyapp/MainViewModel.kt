@@ -6,18 +6,20 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import kotlinx.coroutines.launch
+import java.util.Date
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val contactDAO: ContactDAO by lazy {
         ContactDatabase.getDatabase(getApplication()).contactDao()
     }
 
-    fun insertContact() = viewModelScope.launch{
+    fun insertContact(name:String, phoneNumber: String) = viewModelScope.launch{
         contactDAO.insertContact(
             Contact(
                 0,
-                "John Doe",
-                "8989898882"
+                name,
+                phoneNumber,
+                Date()
             )
         )
     }
