@@ -2,6 +2,7 @@ package com.example.legacyapp
 
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -20,9 +21,10 @@ import com.example.legacyapp.presentationn.viewmodels.MainViewModelFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
-    val repository = (application as QuoteApplication).repository
+    private val repository by lazy { (application as QuoteApplication).repository }
 
     private val viewModel: MainViewModel by lazy {
         ViewModelProvider(
@@ -42,11 +44,15 @@ class MainActivity : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED){
+//            repeatOnLifecycle(Lifecycle.State.STARTED){
                 viewModel.quotes.collect {
                     Log.d("TAG", "REST API: $it")
+                    withContext(Dispatchers.Main){
+                        it?.let { it1 -> Toast.makeText(this@MainActivity, it1.count.toString(), Toast.LENGTH_SHORT) }
+                            ?.show()
+                    }
                 }
-            }
+//            }
         }
     }
 }

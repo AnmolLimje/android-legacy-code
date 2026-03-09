@@ -37,6 +37,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.work.runtime)
     val room_version = "2.7.0-alpha01" // Updated from 2.6.1 to address KSP compatibility issue
 
     implementation("androidx.room:room-runtime:$room_version")

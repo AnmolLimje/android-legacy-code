@@ -4,8 +4,8 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "quote")
-data class Result(
-    @PrimaryKey(autoGenerate = true)
+data class Quote(
+    @PrimaryKey
     val _id: String,
     val author: String,
     val authorSlug: String,

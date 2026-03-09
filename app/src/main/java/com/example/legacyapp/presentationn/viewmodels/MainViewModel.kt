@@ -24,7 +24,6 @@ class MainViewModel(
             // Collect the flow from repository and update the state
             repository.getQuotes(1).collect { quoteList ->
                 _quotes.value = quoteList
-                Log.d("REST_API", "REST API CALLED: ${_quotes.value}")
             }
         }
     }

@@ -4,13 +4,15 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
+import com.example.legacyapp.data.model.Quote
 
-// Renamed Result to Quote to avoid Kotlin.Result conflict
 @Database(
-    entities = [Result::class],
+    entities = [Quote::class],
     version = 1,
-    exportSchema = false // Good practice to add this unless you're tracking migrations
+    exportSchema = false
 )
+@TypeConverters(Converters::class)
 abstract class QuoteDatabase : RoomDatabase() {
     abstract fun quoteDao(): QuoteDao
 
@@ -21,7 +23,7 @@ abstract class QuoteDatabase : RoomDatabase() {
         fun getDatabase(context: Context): QuoteDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
-                    context.applicationContext, // Use applicationContext to avoid leaks
+                    context.applicationContext,
                     QuoteDatabase::class.java,
                     "quote_db"
                 ).build()
