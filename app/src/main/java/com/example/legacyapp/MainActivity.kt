@@ -2,6 +2,7 @@ package com.example.legacyapp
 
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -43,8 +44,22 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+//        lifecycleScope.launch {
+//            repeatOnLifecycle(Lifecycle.State.CREATED){
+//                viewModel.quotes.collect {
+//                    Log.d("TAG", "REST API: $it")
+//                    withContext(Dispatchers.Main){
+//                        it?.let { it1 -> Toast.makeText(this@MainActivity, it1.count.toString(), Toast.LENGTH_SHORT) }
+//                            ?.show()
+//                    }
+//                }
+//            }
+//        }
+    }
+
+    fun onAction(view: View) {
         lifecycleScope.launch {
-//            repeatOnLifecycle(Lifecycle.State.STARTED){
+            repeatOnLifecycle(Lifecycle.State.CREATED){
                 viewModel.quotes.collect {
                     Log.d("TAG", "REST API: $it")
                     withContext(Dispatchers.Main){
@@ -52,7 +67,7 @@ class MainActivity : AppCompatActivity() {
                             ?.show()
                     }
                 }
-//            }
+            }
         }
     }
 }
